@@ -844,9 +844,9 @@ pub fn clear_node_indicator(id: u32) -> Cmd {
     Cmd::ClearNodeIndicator(proto::One { id })
 }
 
-/// `set_animation` as a value.
-pub fn set_animation(duration_ms: u32, curve: Option<proto::Curve>) -> Cmd {
-    Cmd::SetAnimation(proto::SetAnimation { duration_ms, curve })
+/// `set_curve` as a value.
+pub fn set_curve(duration_ms: u32, curve: Option<proto::Curve>) -> Cmd {
+    Cmd::SetCurve(proto::SetCurve { duration_ms, curve })
 }
 
 /// `message` as a value.
@@ -951,6 +951,11 @@ pub fn set_layer_blur(id: u32, blur: proto::Blur) -> Cmd {
         id,
         blur: blur as i32,
     })
+}
+
+/// `set_spring` as a value.
+pub fn set_spring(stiffness: f64, damping: f64) -> Cmd {
+    Cmd::SetSpring(proto::SetSpring { stiffness, damping })
 }
 
 /// `switch_to_workspace` as a value.

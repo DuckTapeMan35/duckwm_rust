@@ -795,13 +795,9 @@ impl Client {
         self.run_one(cmd::clear_node_indicator(id)).await
     }
 
-    /// Run `set_animation` on its own.
-    pub async fn set_animation(
-        &self,
-        duration_ms: u32,
-        curve: Option<proto::Curve>,
-    ) -> Result<Value> {
-        self.run_one(cmd::set_animation(duration_ms, curve)).await
+    /// Run `set_curve` on its own.
+    pub async fn set_curve(&self, duration_ms: u32, curve: Option<proto::Curve>) -> Result<Value> {
+        self.run_one(cmd::set_curve(duration_ms, curve)).await
     }
 
     /// Run `message` on its own.
@@ -903,6 +899,11 @@ impl Client {
     /// Run `set_layer_blur` on its own.
     pub async fn set_layer_blur(&self, id: u32, blur: proto::Blur) -> Result<Value> {
         self.run_one(cmd::set_layer_blur(id, blur)).await
+    }
+
+    /// Run `set_spring` on its own.
+    pub async fn set_spring(&self, stiffness: f64, damping: f64) -> Result<Value> {
+        self.run_one(cmd::set_spring(stiffness, damping)).await
     }
 
     /// Run `switch_to_workspace` on its own.
