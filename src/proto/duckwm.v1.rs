@@ -726,6 +726,11 @@ pub struct SetSpring {
     pub damping: f64,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SetWorkspaceSlide {
+    #[prost(enumeration = "WorkspaceSlide", tag = "1")]
+    pub direction: i32,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SwitchToWorkspace {
     #[prost(uint32, tag = "1")]
     pub index: u32,
@@ -1153,7 +1158,7 @@ pub struct Event {
 pub struct Command {
     #[prost(
         oneof = "command::Kind",
-        tags = "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 800, 801, 802, 803, 804, 805, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 1000, 1001, 1002, 1003, 1100, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1200, 1201"
+        tags = "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 619, 620, 621, 622, 623, 624, 625, 626, 627, 628, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 800, 801, 802, 803, 804, 805, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 1000, 1001, 1002, 1003, 1100, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108, 1200, 1201"
     )]
     pub kind: ::core::option::Option<command::Kind>,
 }
@@ -1483,6 +1488,8 @@ pub mod command {
         SetLayerBlur(super::SetLayerBlur),
         #[prost(message, tag = "638")]
         SetSpring(super::SetSpring),
+        #[prost(message, tag = "639")]
+        SetWorkspaceSlide(super::SetWorkspaceSlide),
         #[prost(message, tag = "700")]
         SwitchToWorkspace(super::SwitchToWorkspace),
         #[prost(message, tag = "701")]
@@ -1861,6 +1868,35 @@ impl Blur {
             "BLUR_CLIENT" => Some(Self::Client),
             "BLUR_ON" => Some(Self::On),
             "BLUR_OFF" => Some(Self::Off),
+            _ => None,
+        }
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum WorkspaceSlide {
+    None = 0,
+    Horizontal = 1,
+    Vertical = 2,
+}
+impl WorkspaceSlide {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::None => "WORKSPACE_SLIDE_NONE",
+            Self::Horizontal => "WORKSPACE_SLIDE_HORIZONTAL",
+            Self::Vertical => "WORKSPACE_SLIDE_VERTICAL",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "WORKSPACE_SLIDE_NONE" => Some(Self::None),
+            "WORKSPACE_SLIDE_HORIZONTAL" => Some(Self::Horizontal),
+            "WORKSPACE_SLIDE_VERTICAL" => Some(Self::Vertical),
             _ => None,
         }
     }

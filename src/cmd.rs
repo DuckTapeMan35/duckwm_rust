@@ -958,6 +958,13 @@ pub fn set_spring(stiffness: f64, damping: f64) -> Cmd {
     Cmd::SetSpring(proto::SetSpring { stiffness, damping })
 }
 
+/// `set_workspace_slide` as a value.
+pub fn set_workspace_slide(direction: proto::WorkspaceSlide) -> Cmd {
+    Cmd::SetWorkspaceSlide(proto::SetWorkspaceSlide {
+        direction: direction as i32,
+    })
+}
+
 /// `switch_to_workspace` as a value.
 pub fn switch_to_workspace(index: u32) -> Cmd {
     Cmd::SwitchToWorkspace(proto::SwitchToWorkspace { index })

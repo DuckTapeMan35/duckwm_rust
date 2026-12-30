@@ -906,6 +906,11 @@ impl Client {
         self.run_one(cmd::set_spring(stiffness, damping)).await
     }
 
+    /// Run `set_workspace_slide` on its own.
+    pub async fn set_workspace_slide(&self, direction: proto::WorkspaceSlide) -> Result<Value> {
+        self.run_one(cmd::set_workspace_slide(direction)).await
+    }
+
     /// Run `switch_to_workspace` on its own.
     pub async fn switch_to_workspace(&self, index: u32) -> Result<Value> {
         self.run_one(cmd::switch_to_workspace(index)).await
